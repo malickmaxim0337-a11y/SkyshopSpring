@@ -34,13 +34,22 @@ public class StorageService {
         articleMap.put(art2.getId(), art2);
     }
 
-    public Collection<Product> getAllProducts() { return productMap.values(); }
-    public Collection<Article> getAllArticles() { return articleMap.values(); }
+    public Collection<Product> getAllProducts() {
+        return productMap.values();
+    }
+
+    public Collection<Article> getAllArticles() {
+        return articleMap.values();
+    }
 
     public Collection<Searchable> getAllSearchables() {
         List<Searchable> all = new ArrayList<>();
         all.addAll(productMap.values());
         all.addAll(articleMap.values());
         return all;
+    }
+
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(productMap.get(id));
     }
 }
